@@ -1,0 +1,389 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary: #4F80FF;
+  --bg-color: #F8F9FB;
+  --card-bg: #FFFFFF;
+  --text-main: #1A1C23;
+  --text-muted: #8A8D9B;
+  --user-msg-bg: #4F80FF;
+  --user-msg-text: #FFFFFF;
+  --agent-msg-bg: #FFFFFF;
+  --agent-msg-text: #1A1C23;
+  --border-color: #EEEEEE;
+  --shadow: 0 8px 30px rgba(0,0,0,0.06);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+/* Chat App Container (Mobile Mockup) */
+.app-container {
+  width: 100%;
+  max-width: 400px;
+  height: 800px;
+  max-height: 95vh;
+  background-color: var(--bg-color);
+  border-radius: 40px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 8px solid #FFFFFF;
+  position: relative;
+}
+
+/* Header */
+.app-header {
+  padding: 30px 20px 15px;
+  text-align: center;
+  background-color: var(--bg-color);
+  z-index: 10;
+}
+
+.app-header h1 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.app-header p {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+/* Chat History Area */
+.chat-history {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Scrollbar hidden for sleek look */
+.chat-history::-webkit-scrollbar {
+  display: none;
+}
+.chat-history {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Message Bubbles */
+.message-row {
+  display: flex;
+  width: 100%;
+}
+
+.message-row.user {
+  justify-content: flex-end;
+}
+
+.message-row.agent {
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.agent-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background-color: #E2E8F0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.message-bubble {
+  max-width: 80%;
+  padding: 14px 18px;
+  border-radius: 20px;
+  font-size: 15px;
+  line-height: 1.4;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+}
+
+.message-row.user .message-bubble {
+  background-color: var(--user-msg-bg);
+  color: var(--user-msg-text);
+  border-bottom-right-radius: 4px;
+}
+
+.message-row.agent .message-bubble {
+  background-color: var(--agent-msg-bg);
+  color: var(--agent-msg-text);
+  border-bottom-left-radius: 4px;
+}
+
+/* Inline Quick Actions */
+.quick-actions-inline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 15px;
+  width: 100%;
+  max-width: 250px;
+}
+
+.btn-inline-action {
+  background-color: #F0F5FF;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 12px;
+  color: #1A1C23;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.btn-inline-action:hover {
+  background-color: #E0EBFF;
+  transform: translateY(-1px);
+}
+
+.btn-inline-action.primary {
+  background-color: #EBF1FF;
+}
+
+.btn-inline-action .icon {
+  color: var(--primary);
+  font-size: 16px;
+}
+
+/* Cards Area */
+.cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 10px;
+}
+
+.listing-card {
+  background: var(--card-bg);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  width: 100%;
+  max-width: 280px;
+}
+
+.listing-img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+}
+
+.listing-content {
+  padding: 16px;
+}
+
+.listing-title {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 4px;
+  color: var(--text-main);
+}
+
+.listing-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.listing-rating {
+  color: #FFB800;
+  font-weight: 600;
+}
+
+.listing-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.listing-price {
+  font-weight: 700;
+  font-size: 16px;
+  color: var(--text-main);
+}
+
+.listing-price span {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.btn-details {
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.btn-details:hover {
+  opacity: 0.9;
+}
+
+/* Boarding Pass Card */
+.boarding-pass {
+  background: var(--card-bg);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  width: 100%;
+  max-width: 280px;
+  padding: 16px;
+}
+
+.bp-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.bp-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.bp-title {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.bp-loc {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.bp-divider {
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 12px 0;
+}
+
+.bp-details {
+  font-size: 12px;
+  color: var(--text-main);
+  line-height: 1.6;
+}
+
+.bp-details strong {
+  color: var(--text-muted);
+  font-weight: 500;
+  display: block;
+}
+
+.btn-pass {
+  width: 100%;
+  background-color: #F0F5FF;
+  color: var(--primary);
+  border: none;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  margin-top: 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Input Area */
+.input-area {
+  padding: 15px 20px 25px;
+  background-color: var(--bg-color);
+  position: relative;
+}
+
+.input-container {
+  display: flex;
+  align-items: center;
+  background-color: #FFFFFF;
+  border-radius: 30px;
+  padding: 6px 6px 6px 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+}
+
+.input-container input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 15px;
+  color: var(--text-main);
+  background: transparent;
+  font-family: inherit;
+}
+
+.input-container input::placeholder {
+  color: #C0C0C0;
+}
+
+.btn-send {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: var(--primary);
+  border: none;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.2s;
+  font-size: 16px;
+}
+
+.btn-send:hover {
+  transform: scale(1.05);
+}
+
+.btn-add {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-size: 24px;
+  margin-right: 12px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
