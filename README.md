@@ -41,5 +41,3 @@ npm run dev
 - Firebase'e bağlanabilmek için `agent-backend` klasörüne geçerli bir `serviceAccountKey.json` dosyası eklemelisiniz.
 - API Gateway'in `http://localhost:8081` adresinde çalıştığından emin olun.
 
-## 📝 Lisans
-Bu proje SE4458 dersi kapsamında geliştirilmiştir.
